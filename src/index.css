@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.dark .glass {
+  background: rgba(15, 23, 42, 0.5);
+}
+.card {
+  @apply rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 shadow-sm;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-primary { @apply btn bg-trust text-white hover:bg-blue-700 shadow-sm; }
+.btn-ghost { @apply btn bg-transparent border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700; }
+.btn-danger { @apply btn bg-danger text-white hover:bg-red-700; }
+.btn-success { @apply btn bg-success text-white hover:bg-emerald-700; }
+.input {
+  @apply w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-trust;
+}
+.label { @apply block text-sm font-medium mb-1.5 text-slate-600 dark:text-slate-300; }
+.skeleton { @apply animate-pulse bg-slate-200 dark:bg-slate-700 rounded-lg; }
+.badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
